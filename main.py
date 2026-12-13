@@ -20,6 +20,7 @@ LINE = (
 def main() -> None:
     """Write the line to entry.txt and verify it reads back intact."""
     assert len(LINE) <= 200, f"line is {len(LINE)} characters, over the 200 limit"
+    assert "\n" not in LINE, "the unsent line must stay one line"
 
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
